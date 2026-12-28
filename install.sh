@@ -1,9 +1,8 @@
 #!/bin/bash
-# Memasang atau memperbarui skill apa-kata-sekar beserta dependensinya (macOS Apple silicon, Linux, WSL2).
+# Memasang dependensi dan memperbarui skill di folder tempat berkas ini berada (macOS Apple silicon, Linux, WSL2).
 set -euo pipefail
 main() {
-  REPO=https://github.com/mdchrstian/apa-kata-sekar.git
-  TUJUAN="$HOME/.claude/skills/apa-kata-sekar"
+  SKILL=$(cd "$(dirname "$0")" && pwd)
   export PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
   gagal() { echo "GAGAL: $1" >&2; exit 1; }
 
@@ -32,10 +31,9 @@ main() {
   bloodmotion --version >/dev/null || gagal "BloodMotion tidak bisa dijalankan."
 
   echo "3/3 Skill"
-  if [ -d "$TUJUAN/.git" ]; then git -C "$TUJUAN" pull --ff-only
-  elif [ -e "$TUJUAN" ]; then gagal "$TUJUAN sudah ada dan bukan hasil installer ini. Pindahkan dulu, lalu ulangi."
-  else mkdir -p "$(dirname "$TUJUAN")"; git clone --depth 1 "$REPO" "$TUJUAN"; fi
+  if [ -e "$SKILL/.git" ]; then git -C "$SKILL" pull --ff-only
+  else echo "Bukan hasil git clone, jadi tidak diperbarui: $SKILL"; fi
 
-  echo "Selesai. Buka sesi Claude Code baru, lalu ketik: /apa-kata-sekar"
+  echo "Selesai. Buka sesi baru di Claude Code atau Antigravity, lalu ketik: /apa-kata-sekar"
 }
 main

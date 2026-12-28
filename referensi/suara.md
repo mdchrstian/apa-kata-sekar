@@ -28,6 +28,8 @@ Status 27 Desember 2026: semua suara utama sudah didengar dan disetujui pemilik 
 4. Tag ditulis dalam bahasa Inggris, di depan kata yang diwarnai, dan hanya saat nadanya berubah. Tag menjelaskan cara bicara, bukan gerakan. Jeda: `...` atau `[pause]`. Penekanan: satu kata KAPITAL. Angka ditulis biasa.
 5. Simpan di folder film sebagai `suara/01-sekar.mp3`, `suara/02-tetes.mp3`, dan seterusnya sesuai urutan naskah.
 
+Nama alat di atas milik konektor ElevenLabs di Claude. Di aplikasi lain (misalnya server MCP ElevenLabs di Antigravity) namanya bisa berbeda: pakai alat yang setara, dan aturan biaya serta persetujuan tetap berlaku.
+
 Tanpa konektor: pengguna membuat rekamannya di elevenlabs.io dengan nama suara di tabel, lalu menaruh berkasnya di folder yang sama.
 
 ## Memasang rekaman ke film

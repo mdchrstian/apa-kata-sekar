@@ -5,7 +5,7 @@ description: Membuat video vertikal animasi 2D akun TikTok "Apa Kata Sekar" (exp
 
 # Apa Kata Sekar
 
-Satu video = satu folder berisi `index.html` dan salinan kit. Semua gambar sudah ada di kit; tugasmu menyusun adegan, bukan menggambar. Folder skill ini disebut `$SKILL` di bawah.
+Satu video = satu folder berisi `index.html` dan salinan kit. Semua gambar sudah ada di kit; tugasmu menyusun adegan, bukan menggambar. Folder tempat `SKILL.md` ini berada disebut `$SKILL` di bawah; variabel itu tidak ada di terminal, jadi ganti dengan path lengkapnya.
 
 ## Baca sebelum mulai
 
