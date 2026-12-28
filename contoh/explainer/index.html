@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Apa Kata Sekar</title><style>@font-face { font-family: Poppins; src: url(kit/Poppins-ExtraBold.ttf); font-weight: 800; }</style><link rel="stylesheet" href="kit/film.css"></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="15" data-fps="30">
+  <!-- <audio src="suara.mp3" data-start="0" data-duration="6" data-track-index="90" data-volume="1"></audio> -->
+</div>
+<script src="kit/gsap.min.js"></script><script src="kit/core.js"></script><script src="kit/karakter.js"></script><script src="kit/latar.js"></script><script src="kit/benda.js"></script><script src="kit/efek.js"></script><script src="kit/suara.js"></script><script src="kit/gerak.js"></script>
+<script>
+const F = Film();
+
+// 1. masalah: handuk baru dicuci sudah bau
+const a = F.adegan(0, 3.4, 'mandi', 'pagi', { sekar: { x: 640, kondisi: ['basah'], pegangR: { benda: 'handuk', warna: '#ffd447' }, armR: 'pegang' } });
+a.sekar.lihat(0, 'kanan').bicara(.15, 1.3).pose(.9, { R: 'mulut' }).emosi(1.45, 'jijik').pose(1.7, { R: 'pamer', L: 'belakang' }).condong(1.5, -5).emosi(2.3, 'bingung').bicara(2.35, 3.1);
+a.kamera(0, 1.3, 'sedang:sekar', 'dekat:sekar').kamera(1.45, .3, null, [560, 900, 1.9, -3], 'back.out(1.6)').kamera(2.3, .3, null, 'sedang:sekar', 'back.out(1.4)');
+a.suara('error', 1.45);
+a.cap('Handuk baru <b>dicuci</b>', .15, 1.25).cap('Kok udah <b>bau?</b>', 1.5, 1.7);
+
+// 2. masuk ke dalam serat handuk
+const b = F.adegan(3.4, 8, 'kuman', 'pagi', { kuman1: { tokoh: 'kuman', x: 380, s: .46, y: 960, emosi: 'tawa', armL: 'sorak', armR: 'sorak' }, kuman2: { tokoh: 'kuman', x: 730, s: .36, y: 1080, emosi: 'iseng', armL: 'hip' }, tetes: { x: 540, y: 420, s: .42, emosi: 'panik' } });
+F.transisi('iris', 3.4, .7, { x: 700, y: 900 });
+b.tetes.muncul(.35, 'atas', .7).pose(1.2, { L: 'kepala', R: 'kepala' }).bicara(1.3, 2.6).gemetar(2.8, 1);
+b.kuman1.lompat(.7, 90, 4).bicara(.8, 1.6).emosi(3.2, 'iseng'); b.kuman2.lompat(1, 70, 3).emosi(2.2, 'tawa').pose(2.2, { L: 'sorak', R: 'sorak' });
+b.kamera(0, 1.6, [540, 760, 1.6, -5], [540, 880, 1.1, 0], 'power2.out').kamera(2.4, .5, null, [540, 1000, 1.42, 2], 'power3.inOut');
+b.suara('bubbles', .45).suara('multipop', .8).suara('multipop', 1.1).suara('error', 2.75, { vol: .3 });
+b.efek('gelembung', .3, 4.2).cap('Selama masih <b>lembap</b>', .5, 1.7).cap('kuman terus <b>tumbuh</b>', 2.4, 2);
+
+// 3. cara yang benar
+const c = F.adegan(8, 12.4, 'rooftop', 'pagi', { hana: { x: 330, s: .9, armR: 'atas' }, jemuran: { benda: 'jemuran', x: 780, y: 1560, s: 1.15 } });
+F.transisi('kamboja', 8, .8);
+c.hana.emosi(.3, 'senang').bicara(.5, 1.9).lihat(.5, 'kanan').emosi(2.2, 'biasa').pose(2.2, { R: 'tawar', L: 'hip' }).bicara(2.3, 3.8).angguk(3.8, 1);
+c.kamera(0, 2.1, 'lebar', 'sedang:hana').kamera(2.2, .6, null, 'lebar', 'power2.inOut');
+c.efek('langkah', .3, 1.85, { no: 1, teks: 'Jemur sampai <b>kering</b>' }).efek('langkah', 2.2, 2.1, { no: 2, teks: 'Cuci tiap <b>3 kali</b> pakai' }).efek('kelopak', 0, 4.4, { n: 8, belakang: true });
+
+// 4. penutup
+const d = F.adegan(12.4, 15, 'mandi', 'pagi', { sekar: { x: 640, armL: 'hip', pegangR: { benda: 'handuk', warna: '#ffd447' }, armR: 'pamer' } });
+F.transisi('sapu', 12.4, .6);
+d.sekar.emosi(.2, 'senang').bicara(.3, 1.5).lompat(.35, 90).emosi(1.6, 'melet');
+d.kamera(0, .8, 'dekat:sekar', 'sedang:sekar', 'power2.out').efek('kilau', .4, 2.1, { x: 860, y: 800, r: 170 });
+d.suara('success', .3).suara('shine', 1.55);
+d.cap('Handuk kering <b>nggak apek!</b>', .3, 2.2);
+
+F.selesai();
+</script></body></html>

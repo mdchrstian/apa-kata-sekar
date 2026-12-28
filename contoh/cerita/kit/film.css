@@ -1,0 +1,6 @@
+html, body { margin: 0; background: #34122f; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+.clip, .clip > svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.cap { position: absolute; left: 90px; width: 900px; top: 1236px; text-align: center; font: 800 74px/1.22 Poppins, sans-serif; color: #fff; opacity: 0;
+  text-shadow: 5px 0 #3a1a35, -5px 0 #3a1a35, 0 5px #3a1a35, 0 -5px #3a1a35, 4px 4px #3a1a35, -4px 4px #3a1a35, 4px -4px #3a1a35, -4px -4px #3a1a35, 0 12px #3a1a35; }
+.cap b { display: inline-block; color: #3a1a35; background: #ffd447; border-radius: 22px; padding: 0 22px; margin: 0 4px; text-shadow: none; }

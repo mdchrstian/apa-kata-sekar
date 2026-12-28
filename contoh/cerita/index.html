@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Apa Kata Sekar</title><style>@font-face { font-family: Poppins; src: url(kit/Poppins-ExtraBold.ttf); font-weight: 800; }</style><link rel="stylesheet" href="kit/film.css"></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="13" data-fps="30">
+  <!-- <audio src="suara.mp3" data-start="0" data-duration="6" data-track-index="90" data-volume="1"></audio> -->
+</div>
+<script src="kit/gsap.min.js"></script><script src="kit/core.js"></script><script src="kit/karakter.js"></script><script src="kit/latar.js"></script><script src="kit/benda.js"></script><script src="kit/efek.js"></script><script src="kit/suara.js"></script><script src="kit/gerak.js"></script>
+<script>
+const F = Film();
+F.mencekam(0, 7.6); // tegang sampai Ibu terlihat, lalu hanya jangkrik
+F.suara('jangkrik', 0, { dur: 13, keluar: 1 });
+
+// 1. kejadian janggal
+const a = F.adegan(0, 3.6, 'kos', 'malam', { sekar: { x: 640, kaki: 'sila', armL: 'layar', armR: 'layar', pegangL: { benda: 'hp', app: 'chat', s: .8, rot: 0, y: -10 }, emosi: 'datar' } });
+a.sekar.lihat(0, 'bawah').emosi(1.1, 'kaget').lihat(1.2, 'kiri').hadap(1.5, 'kiri').emosi(2.2, 'takut', { }).gemetar(2.3, 1);
+a.kamera(0, 1, [600, 1000, 1.5, 1], [600, 1020, 1.6, 0], 'none').kamera(1.1, .25, null, [600, 1040, 1.95, -3], 'back.out(1.8)').guncang(1.1, .35, 12);
+a.suara('ketik', 0, { dur: .95 }).suara('ketukpintu', 1.02).suara('jantung', 2.1, { dur: 4, masuk: .5 }).guncang(1.86, .2, 8);
+a.efek('pecah', 1.05, 1.1, { teks: 'TOK TOK', x: 300, y: 420, s: .8 }).cap('Jam 2 pagi...', .15, .95).cap('ada yang <b>ngetuk</b>', 1.15, 2.2);
+
+// 2. chat dengan Raka
+const b = F.adegan(3.6, 7.2, 'kos', 'malam', { sekar: { x: 540, s: .8, armL: 'hold', armR: 'mulut', emosi: 'takut' } });
+b.kamera(0, .01, [540, 900, 1.12, 0], [540, 900, 1.12, 0]).kamera(2.5, .25, null, 'dekat:sekar', 'back.out(1.7)').guncang(2.5, .4, 16);
+b.sekar.emosi(2.5, 'panik').pose(2.5, { L: 'kepala', R: 'kepala' });
+b.suara('naik', .7).suara('kejut', 2.5).suara('derit', 3, { dur: 1.15 });
+b.efek('chat', .1, 2.3, { nama: 'Raka', s: .8, y: 400, pesan: [['aku', 'Kamu di depan kos?'], ['dia', 'Aku di <b>Bandung</b>']] }).efek('garisfokus', 2.5, .8).cap('Terus itu <b>siapa?!</b>', 2.55, 1);
+
+// 3. belokan
+const c = F.adegan(7.2, 13, 'gang', 'malam', { ibu: { x: 760, s: .92, armL: 'hip', armR: 'pamer', pegangR: { benda: 'nasibungkus' } }, sekar: { x: -260, s: .92, emosi: 'takut', pegangL: { benda: 'sapu', y: 90 }, armL: 'pegang' } });
+F.transisi('iris', 7.2, .7, { x: 540, y: 860 });
+c.ibu.emosi(.5, 'senang').bicara(.7, 1.9).hadap(2.1, 'kiri').emosi(3.6, 'cinta');
+c.sekar.jalan(1.3, 1.5, 260, { menoleh: false }).emosi(2.7, 'kaget').lepas(3.1, 'L').emosi(3.5, 'nangis').pose(3.5, { L: 'rest', R: 'rest' }).jalan(3.9, .5, 340, { menoleh: false });
+c.kamera(0, 1.2, 'dekat:ibu', 'sedang:ibu', 'power2.out').kamera(1.3, .8, null, 'lebar').kamera(3.5, .5, null, [550, 940, 1.18, 0], 'back.out(1.3)');
+c.suara('bloop', .5).suara('shine', 3.9);
+c.efek('kunangkunang', 0, 5.8).efek('hati', 3.9, 1.8, { x: 550, y: 560 }).cap('Ibu bawain <b>nasi</b>', .6, 1.6).cap('katanya nggak bisa tidur, <b>kangen</b>', 2.9, 2.7, { suara: false });
+
+F.selesai();
+</script></body></html>

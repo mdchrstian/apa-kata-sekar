@@ -1,0 +1,3 @@
+.DS_Store
+# hasil render contoh; buat ulang dengan tools/render.sh
+*.mp4
